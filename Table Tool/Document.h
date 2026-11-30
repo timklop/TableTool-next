@@ -9,6 +9,7 @@
 #import <Cocoa/Cocoa.h>
 #import "CSVConfiguration.h"
 #import "TTFormatViewController.h"
+#import "TTTableView.h"
 
 @interface Document : NSDocument <NSTableViewDataSource, NSTableViewDelegate, NSToolbarDelegate, NSToolbarItemValidation, TTFormatViewControllerDelegate>
 
@@ -16,7 +17,7 @@
 @property long maxColumnNumber;
 @property CSVConfiguration *csvConfig;
 
-@property IBOutlet NSTableView *tableView;
+@property IBOutlet TTTableView *tableView;
 @property IBOutlet NSView *formatBarContainer;
 
 -(IBAction)addColumn:(NSToolbarItemGroup *)sender;

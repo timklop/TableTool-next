@@ -299,6 +299,7 @@ static NSToolbarItemIdentifier const TTToolbarItemConvert = @"TTToolbarItemConve
 			if (error) *error = outError;
 			[self updateTableColumns];
 			[self.tableView reloadData];
+			[self.tableView noteContentsChanged];
 			[self resizeColumnsIfWantedWhenOpening];
 			[self updateWindowSubtitle];
 			return NO;
@@ -313,6 +314,7 @@ static NSToolbarItemIdentifier const TTToolbarItemConvert = @"TTToolbarItemConve
 	
 	[self updateTableColumns];
 	[self.tableView reloadData];
+	[self.tableView noteContentsChanged];
 	[self resizeColumnsIfWantedWhenOpening];
 	[self updateWindowSubtitle];
 	return YES;
@@ -1176,6 +1178,9 @@ writeRowsWithIndexes:(NSIndexSet *)rowIndexes
             return NO;
         }
     }
+    if (menuItem.action == @selector(performTextFinderAction:)) {
+        return [self.tableView validateUserInterfaceItem:menuItem];
+    }
     if (menuItem.action == @selector(deleteRow:)) {
         return enableEditing && [self.tableView selectedRow] != -1;
     }
@@ -1315,6 +1320,7 @@ writeRowsWithIndexes:(NSIndexSet *)rowIndexes
 
 -(void)updateChangeCount:(NSDocumentChangeType)change {
     [super updateChangeCount:change];
+    [self.tableView noteContentsChanged];
     [self updateWindowSubtitle];
 }
 
@@ -1346,6 +1352,11 @@ writeRowsWithIndexes:(NSIndexSet *)rowIndexes
 			}
         }
     }];
+}
+
+// Edit › Find also works while the format bar or the find bar has the focus
+-(IBAction)performTextFinderAction:(id)sender {
+    [self.tableView performTextFinderAction:sender];
 }
 
 -(IBAction)openReadme:(id)sender {

@@ -4,8 +4,12 @@
 //
 
 #import "TTTableView.h"
+#import "TTTableFinderClient.h"
 
-@implementation TTTableView
+@implementation TTTableView {
+    NSTextFinder *_textFinder;
+    TTTableFinderClient *_finderClient;
+}
 
 + (NSColor *)backgroundBehindCellsColor {
     // Light grey as in Table Tool 1.x. In dark mode, as elsewhere in macOS, the content is the darker part.
@@ -29,6 +33,35 @@
         return YES;
     }
     return [super performKeyEquivalent:event];
+}
+
+#pragma mark Find and replace
+
+- (NSTextFinder *)textFinder {
+    if (!_textFinder) {
+        _finderClient = [[TTTableFinderClient alloc] initWithTableView:self];
+        _textFinder = [[NSTextFinder alloc] init];
+        _textFinder.client = _finderClient;
+        _textFinder.findBarContainer = self.enclosingScrollView;
+        _textFinder.incrementalSearchingEnabled = YES;
+    }
+    return _textFinder;
+}
+
+- (void)performTextFinderAction:(id)sender {
+    [self.textFinder performAction:[sender tag]];
+}
+
+- (BOOL)validateUserInterfaceItem:(id<NSValidatedUserInterfaceItem>)item {
+    if (item.action == @selector(performTextFinderAction:)) {
+        return [self.textFinder validateAction:item.tag];
+    }
+    return [super validateUserInterfaceItem:item];
+}
+
+- (void)noteContentsChanged {
+    [_finderClient invalidate];
+    [_textFinder noteClientStringWillChange];
 }
 
 - (void)drawGridInClipRect:(NSRect)clipRect {

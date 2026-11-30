@@ -36,6 +36,10 @@ While editing a cell, Tab and Shift-Tab move to the next and previous cell in th
 Add and delete rows and columns from the toolbar or the Table menu (⌥⌘ and an arrow key adds a row or column in that direction).
 After editing, the bar at the bottom sets how the file is saved; ticking or unticking Header moves the first row into or out of the column titles.
 
+**Find and Replace:**
+Edit › Find › Find… (⌘F) shows a find bar above the table that searches all cells, row by row; Find and Replace… (⌥⌘F) adds a replace field.
+Replace All changes every matching cell at once, and Edit › Undo Replace (with the table selected) restores them.
+
 **Convert Files:**
 Convert an existing CSV file to a different format with File › Convert….
 
